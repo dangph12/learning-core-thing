@@ -1,11 +1,13 @@
 export class FeatureFlagRegistry {
-  private static instance: FeatureFlagRegistry | undefined;
-  private readonly flags = new Map<string, boolean>();
+  private static readonly instance = new FeatureFlagRegistry();
+  private readonly flags = new Map<string, boolean>([
+    ["new-checkout", true],
+    ["beta-reports", false],
+  ]);
 
   private constructor() {}
 
   static getInstance(): FeatureFlagRegistry {
-    this.instance ??= new FeatureFlagRegistry();
     return this.instance;
   }
 

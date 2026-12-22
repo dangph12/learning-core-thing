@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ConfigStore } from "./config-store.ts";
+import { ConfigStore } from "./example.ts";
 
 test("callers share the same instance and values", () => {
   const firstCaller = ConfigStore.getInstance();

@@ -2,14 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { FeatureFlagRegistry } from "./feature-flag-registry.ts";
 
-test("shares registered flags across callers", () => {
+test("callers share the eagerly initialized instance", () => {
   const first = FeatureFlagRegistry.getInstance();
   const second = FeatureFlagRegistry.getInstance();
 
-  first.register("advanced-shared-flag", true);
-
   assert.strictEqual(first, second);
-  assert.equal(second.isEnabled("advanced-shared-flag"), true);
+  assert.equal(first.isEnabled("new-checkout"), true);
+  assert.equal(second.isEnabled("beta-reports"), false);
 });
 
 test("preserves a registered false value", () => {
@@ -31,8 +30,9 @@ test("rejects empty and duplicate names", () => {
 });
 
 test("rejects unknown flags", () => {
+  const registry = FeatureFlagRegistry.getInstance();
   assert.throws(
-    () => FeatureFlagRegistry.getInstance().isEnabled("unknown-flag"),
+    () => registry.isEnabled("unknown-flag"),
     /is not registered/,
   );
 });
