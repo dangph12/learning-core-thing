@@ -1,4 +1,4 @@
-import { pathToFileURL } from "node:url";
+import { pathToFileURL } from 'node:url';
 
 export class ConfigStore {
   private static instance: ConfigStore | undefined;
@@ -7,7 +7,9 @@ export class ConfigStore {
   private constructor() {}
 
   static getInstance(): ConfigStore {
-    this.instance ??= new ConfigStore();
+    if (!this.instance) {
+      this.instance = new ConfigStore();
+    }
     return this.instance;
   }
 
@@ -20,8 +22,13 @@ export class ConfigStore {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   const config = ConfigStore.getInstance();
-  config.set("theme", "dark");
-  console.log(`Theme from another caller: ${ConfigStore.getInstance().get("theme")}`);
+  config.set('theme', 'dark');
+  console.log(
+    `Theme from another caller: ${ConfigStore.getInstance().get('theme')}`
+  );
 }
