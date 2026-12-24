@@ -7,6 +7,9 @@
   - Advanced coding exercise with an implementation and unit test
 - Clean code (done)
 - Code structure: n-tiers, modular monolithic, vertical slice (done)
+- API document (done): API protocol, OpenApi document (Swagger)
 - Database design: Normalize, denormalize (anti-pattern), fact and dimension table
-- API document: API protocol, OpenApi document (Swagger)
-- Architecture diagram: C4 models, sequence diagram, ERD, state diagram
+
+- Architecture diagram: C4 models, sequence diagram, ERD, state diagram, use case diagram
+- Spec: User story (INVEST)
+- UX: Information Architecture (Venn Diagram)

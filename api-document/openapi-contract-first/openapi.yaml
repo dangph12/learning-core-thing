@@ -1,0 +1,193 @@
+openapi: 3.0.3
+info:
+  title: Books API
+  version: 1.0.1
+  description: Ví dụ Contract-first (viết spec tách riêng khỏi code) cho cùng Books API.
+
+servers:
+  - url: http://localhost:3000
+
+tags:
+  - name: Books
+
+paths:
+  /books:
+    get:
+      tags: [Books]
+      summary: Lấy danh sách sách
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+          example: Clean
+        - name: genre
+          in: query
+          schema:
+            $ref: '#/components/schemas/BookGenre'
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+      responses:
+        '200':
+          description: Danh sách sách phù hợp điều kiện
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Book'
+
+    post:
+      tags: [Books]
+      summary: Tạo sách mới
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBook'
+      responses:
+        '201':
+          description: Tạo sách thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '400':
+          description: Dữ liệu đầu vào không hợp lệ
+
+  /books/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+
+    get:
+      tags: [Books]
+      summary: Xem chi tiết một cuốn sách
+      responses:
+        '200':
+          description: Thông tin sách
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    put:
+      tags: [Books]
+      summary: Cập nhật thông tin sách
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBook'
+      responses:
+        '200':
+          description: Cập nhật thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '400':
+          description: Dữ liệu đầu vào không hợp lệ
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      tags: [Books]
+      summary: Xóa sách
+      responses:
+        '204':
+          description: Xóa thành công
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  responses:
+    NotFound:
+      description: Không tìm thấy sách với ID này
+
+  schemas:
+    BookGenre:
+      type: string
+      enum: [software, architecture, database, product]
+
+    Book:
+      type: object
+      required: [id, title, author, genre, publishedYear]
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: Clean Code
+        author:
+          type: string
+          example: Robert C. Martin
+        genre:
+          $ref: '#/components/schemas/BookGenre'
+        publishedYear:
+          type: integer
+          example: 2008
+        summary:
+          type: string
+          example: Cẩm nang viết mã dễ đọc và dễ bảo trì.
+
+    CreateBook:
+      type: object
+      required: [title, author, genre, publishedYear]
+      properties:
+        title:
+          type: string
+          minLength: 2
+          example: Designing Data-Intensive Applications
+        author:
+          type: string
+          minLength: 2
+          example: Martin Kleppmann
+        genre:
+          $ref: '#/components/schemas/BookGenre'
+        publishedYear:
+          type: integer
+          minimum: 1950
+          maximum: 2100
+          example: 2017
+        summary:
+          type: string
+          example: Tổng hợp các nguyên lý cốt lõi của hệ thống phân tán và dữ liệu lớn.
+
+    UpdateBook:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 2
+        author:
+          type: string
+          minLength: 2
+        genre:
+          $ref: '#/components/schemas/BookGenre'
+        publishedYear:
+          type: integer
+          minimum: 1950
+          maximum: 2100
+        summary:
+          type: string
